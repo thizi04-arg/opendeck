@@ -1,0 +1,23 @@
+# Dependencias y compilación
+node_modules/
+dist/
+coverage/
+
+# Configuración y estado local del puente en disco
+.deckmix-library.json
+docs/electron-todo.txt
+
+# Entorno y logs
+.env
+.env.*
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.tmp

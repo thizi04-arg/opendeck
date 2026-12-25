@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    background-color: #000000;
+    color: #ffffff;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    overflow: hidden;
+  }
+
+  /* Scrollbar sutil estilo Spotify */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.22);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.4);
+  }
+}
+
+/* Barra deslizante estilo Spotify: blanca en reposo, #1ed760 y thumb visible al pasar el cursor */
+.spotify-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    to right,
+    #ffffff var(--slider-progress, 0%),
+    #4d4d4d var(--slider-progress, 0%)
+  );
+  outline: none;
+  cursor: pointer;
+}
+
+.spotify-slider:hover,
+.group:hover .spotify-slider {
+  background: linear-gradient(
+    to right,
+    #1ed760 var(--slider-progress, 0%),
+    #4d4d4d var(--slider-progress, 0%)
+  );
+}
+
+.spotify-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: #ffffff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+
+.spotify-slider:hover::-webkit-slider-thumb,
+.group:hover .spotify-slider::-webkit-slider-thumb,
+.spotify-slider:focus-visible::-webkit-slider-thumb {
+  opacity: 1;
+}
+
+.spotify-slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: none;
+  border-radius: 9999px;
+  background: #ffffff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+
+.spotify-slider:hover::-moz-range-thumb,
+.group:hover .spotify-slider::-moz-range-thumb,
+.spotify-slider:focus-visible::-moz-range-thumb {
+  opacity: 1;
+}
+
+.spotify-slider:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+/* Mini ecualizador animado para la cancion en reproduccion */
+@keyframes eq-bar {
+  0%,
+  100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2px;
+  height: 14px;
+  width: 14px;
+}
+
+.eq-bar {
+  width: 2.5px;
+  height: 100%;
+  border-radius: 9999px;
+  background-color: #1ed760;
+  transform-origin: bottom center;
+  animation: eq-bar 0.9s ease-in-out infinite;
+}
+
+.eq-bar-1 {
+  animation-duration: 0.78s;
+  animation-delay: 0s;
+}
+
+.eq-bar-2 {
+  animation-duration: 0.62s;
+  animation-delay: -0.25s;
+}
+
+.eq-bar-3 {
+  animation-duration: 0.86s;
+  animation-delay: -0.45s;
+}
+
+.eq-bar-4 {
+  animation-duration: 0.7s;
+  animation-delay: -0.15s;
+}
+
+.eq-bars-paused .eq-bar {
+  animation-play-state: paused;
+  transform: scaleY(0.35);
+}
